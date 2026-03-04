@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHAMS Private School — Our Programs</title>
+    <meta name="description"
+        content="Explore SHAMS School's academic programs: IT, Robotics, Exact Sciences, Natural Sciences, Foreign Languages, and Study Abroad — for grades 1 to 11.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Admission Banner */
+        .admission-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 72px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .admission-banner::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(245, 166, 35, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .admission-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .admission-text p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .grade-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .grade-pill {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        .grade-pill.highlight {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Direction cards grid */
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .direction-card {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: var(--white);
+            transition: var(--transition);
+            border: 1px solid rgba(12, 43, 78, 0.06);
+            cursor: pointer;
+        }
+
+        .direction-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .direction-card:hover .card-image img {
+            transform: scale(1.08);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: var(--primary);
+            color: var(--white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .card-body {
+            padding: 28px;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .card-body h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .card-body p {
+            font-size: 0.87rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .card-tag {
+            background: var(--light);
+            color: var(--primary);
+            font-size: 0.73rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .card-footer-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-top: 16px;
+            transition: var(--transition);
+        }
+
+        .card-footer-link:hover {
+            color: var(--accent);
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .directions-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .directions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admission-banner {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="nav-logo">
+                <div class="nav-logo-icon">S</div>
+                <div class="nav-logo-text">
+                    <span>SHAMS School</span>
+                    <span>Private &amp; Excellence</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="groups.html" class="nav-link">Groups</a></li>
+                <li><a href="teachers.html" class="nav-link">Teachers</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container" style="position:relative;z-index:1;">
+            <h1>Our Academic Programs</h1>
+            <p>Six specialized directions designed to discover and amplify every student's unique potential — from
+                Grades 1 to 11.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="sep">/</span>
+                <span>Programs</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <!-- Admission Banner -->
+            <div class="admission-banner reveal">
+                <div class="admission-text" style="position:relative;z-index:1;">
+                    <h2>🎒 Open Admission — Grades 1 to 11</h2>
+                    <p>All grades are accepted equally. Every student deserves access to world-class education
+                        regardless of their starting point.</p>
+                    <div class="grade-pills">
+                        <span class="grade-pill highlight">Grade 1</span>
+                        <span class="grade-pill">Grades 2–5</span>
+                        <span class="grade-pill">Grades 6–9</span>
+                        <span class="grade-pill">Grades 10–11</span>
+                    </div>
+                </div>
+                <a href="contact.html" class="btn btn-primary"
+                    style="background:var(--accent);box-shadow:0 4px 20px rgba(245,166,35,0.4);white-space:nowrap;position:relative;z-index:1;">Apply
+                    Now →</a>
+            </div>
+
+            <!-- Section header -->
+            <div style="text-align:center;margin-bottom:56px;">
+                <h2 class="section-title">Choose Your Direction</h2>
+                <p class="section-subtitle" style="margin:0 auto;">Each program combines expert teaching, hands-on
+                    projects, and real-world connections to prepare students for university and beyond.</p>
+            </div>
+
+            <!-- Direction cards -->
+            <div class="directions-grid">
+                <!-- IT -->
+                <div class="direction-card reveal">
+                    <div class="card-image">
+                        <img src="images/group_it.png" alt="Information Technology program">
+                        <span class="card-badge">IT</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon">💻</div>
+                        <h3>Information Technology</h3>
+                        <p>Dive into the world of programming, web development, databases, and cybersecurity. Students
+                            work on real projects and build professional portfolios from day one.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Python</span>
+                            <span class="card-tag">Web Dev</span>
+                            <span class="card-tag">Data Science</span>
+                            <span class="card-tag">AI Basics</span>
+                        </div>
+                        <a href="contact.html" class="card-footer-link">Enroll in IT →</a>
+                    </div>
+                </div>
+
+                <!-- Robotics -->
+                <div class="direction-card reveal">
+                    <div class="card-image">
+                        <img src="images/group_robotics.png" alt="Robotics program">
+                        <span class="card-badge">Robotics</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon">🤖</div>
+                        <h3>Robotics &amp; Engineering</h3>
+                        <p>Design, build, and program robots using LEGO Mindstorms, Arduino, and industry-grade
+                            components. Students compete in national and international robotics championships.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Arduino</span>
+                            <span class="card-tag">LEGO EV3</span>
+                            <span class="card-tag">Electronics</span>
+                            <span class="card-tag">CAD Design</span>
+                        </div>
+                        <a href="contact.html" class="card-footer-link">Enroll in Robotics →</a>
+                    </div>
+                </div>
+
+                <!-- Exact Sciences -->
+                <div class="direction-card reveal">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80"
+                            alt="Exact Sciences program">
+                        <span class="card-badge">Exact Sciences</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon">📐</div>
+                        <h3>Exact Sciences</h3>
+                        <p>An advanced program in Mathematics and Physics, preparing students for national olympiads and
+                            elite engineering universities. Our students win medals every year.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Advanced Math</span>
+                            <span class="card-tag">Physics</span>
+                            <span class="card-tag">Olympiad Prep</span>
+                            <span class="card-tag">Statistics</span>
+                        </div>
+                        <a href="contact.html" class="card-footer-link">Enroll in Exact Sciences →</a>
+                    </div>
+                </div>
+
+                <!-- Natural Sciences -->
+                <div class="direction-card reveal">
+                    <div class="card-image">
+                        <img src="images/group_science.png" alt="Natural Sciences program">
+                        <span class="card-badge">Natural Sciences</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon">🔬</div>
+                        <h3>Natural Sciences</h3>
+                        <p>Explore Biology, Chemistry, and Earth Sciences through hands-on laboratory work. Our
+                            state-of-the-art labs allow students to conduct real experiments and scientific research.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Biology</span>
+                            <span class="card-tag">Chemistry</span>
+                            <span class="card-tag">Lab Research</span>
+                            <span class="card-tag">Ecology</span>
+                        </div>
+                        <a href="contact.html" class="card-footer-link">Enroll in Natural Sciences →</a>
+                    </div>
+                </div>
+
+                <!-- Foreign Languages -->
+                <div class="direction-card reveal">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=600&q=80"
+                            alt="Foreign Languages program">
+                        <span class="card-badge">Languages</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon">🌐</div>
+                        <h3>Foreign Languages</h3>
+                        <p>Master English, German, French, or Chinese with our native-speaking instructors. Students
+                            prepare for IELTS, TOEFL, and DELF international certifications.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">English</span>
+                            <span class="card-tag">German</span>
+                            <span class="card-tag">French</span>
+                            <span class="card-tag">IELTS Prep</span>
+                        </div>
+                        <a href="contact.html" class="card-footer-link">Enroll in Languages →</a>
+                    </div>
+                </div>
+
+                <!-- Study Abroad -->
+                <div class="direction-card reveal">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80"
+                            alt="Study Abroad opportunities">
+                        <span class="card-badge">Study Abroad</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-icon">✈️</div>
+                        <h3>Study Abroad</h3>
+                        <p>An exclusive program guiding students through the application process for top universities in
+                            South Korea, Germany, USA, and Turkey with full scholarship guidance.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">USA</span>
+                            <span class="card-tag">Germany</span>
+                            <span class="card-tag">South Korea</span>
+                            <span class="card-tag">Scholarships</span>
+                        </div>
+                        <a href="contact.html" class="card-footer-link">Learn About Study Abroad →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="nav-logo">
+                        <div class="nav-logo-icon">S</div>
+                        <div class="nav-logo-text">
+                            <span>SHAMS School</span>
+                            <span>Private &amp; Excellence</span>
+                        </div>
+                    </div>
+                    <p>A premier educational institution dedicated to nurturing curious minds, building character, and
+                        preparing students for global success since 2009.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-btn" aria-label="Telegram">✈️</a>
+                        <a href="#" class="social-btn" aria-label="Instagram">📷</a>
+                        <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+                        <a href="#" class="social-btn" aria-label="Facebook">👤</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="groups.html">Our Programs</a></li>
+                        <li><a href="teachers.html">Teachers</a></li>
+                        <li><a href="news.html">School News</a></li>
+                        <li><a href="contact.html">Admission</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="groups.html">Information Technology</a></li>
+                        <li><a href="groups.html">Robotics</a></li>
+                        <li><a href="groups.html">Exact Sciences</a></li>
+                        <li><a href="groups.html">Natural Sciences</a></li>
+                        <li><a href="groups.html">Foreign Languages</a></li>
+                        <li><a href="groups.html">Study Abroad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <div class="footer-contact-item">
+                        <span class="icon">📞</span><span>+998 71 200 30 40</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="icon">✈️</span><span>@shamsschool</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="icon">📷</span><span>@shams.school.official</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span class="icon">📍</span><span>123 Education Avenue, Tashkent</span>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SHAMS Private School. All rights reserved.</p>
+                <p>Designed with ❤️ for <a href="index.html">SHAMS School</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
